@@ -1,0 +1,23 @@
+{
+  "name": "morning",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Send new RSS articles (The Hacker News by default) to Telegram from a free Cloudflare Worker.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "TELEGRAM_BOT_TOKEN": {
+        "description": "Your bot's token. In Telegram, message [@BotFather](https://t.me/BotFather), send `/newbot`, follow the steps, and copy the token it gives you."
+      }
+    }
+  }
+}

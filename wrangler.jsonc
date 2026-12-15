@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "morning",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+
+  // Check the feeds every 15 minutes.
+  "triggers": { "crons": ["*/15 * * * *"] },
+
+  // Stores your chat, the feeds added in Telegram, and the last article sent.
+  // Cloudflare creates this storage on the first deploy: no ID needed.
+  "kv_namespaces": [{ "binding": "STATE","id": "2b1b37a1902349eeb30f5723a6f7fb44" }],
+
+  // Optional: add a FEEDS variable in Cloudflare (your Worker > Settings >
+  // Variables and Secrets) with feed addresses separated by commas. It is not
+  // set here, because a value here would replace yours on every deploy.
+  "keep_vars": true,
+
+  "observability": { "enabled": true }
+}
